@@ -29,7 +29,7 @@ Built with React 18, Vite, Tailwind CSS and the Base44 platform (auth, entities,
 | `/login`, `/register` | `src/pages/Login.jsx`, `Register.jsx` | Auth with the Base44 client |
 | `/forgot-password`, `/reset-password` | `src/pages/ForgotPassword.jsx`, `ResetPassword.jsx` | Password flow |
 | `/preview/:id` | `src/pages/PublicPreview.jsx` | Share a saved site |
-| staff view | `src/pages/charioteer/` | Internal view |
+| `/charioteer/*` | `src/pages/charioteer/` | A separate marketing site for Charioteer (home, about, services, training, research, contact), bundled in the same build |
 
 ## How generation works
 
@@ -52,7 +52,7 @@ The design prompt enforces a fixed quality bar: sticky blurred navigation, full-
 | Entity | Fields used |
 |---|---|
 | `Generation` | `title`, `description` (the prompt), `sections[]`, `section_count` |
-| `CollabSession` | Shared editing session for a generation |
+| `CollabSession` | Presence: `generation_id`, `user_email`, `user_name`, `active_section`, `color`, `last_seen` |
 
 A section is `{ id, name, html, order }`.
 
@@ -73,7 +73,7 @@ Vite serves the app at `http://localhost:5173`.
 | `VITE_BASE44_APP_ID` | Your Base44 app id |
 | `VITE_BASE44_APP_BASE_URL` | Your Base44 backend URL |
 
-The app is a Base44 project. Changes pushed to the repo also show in the Base44 builder, and **Publish** in the builder deploys them.
+This started as a Base44 export. The code runs on its own, and it needs a Base44 app with auth, entities and LLM access for the generate step.
 
 ### Scripts
 
