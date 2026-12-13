@@ -1,0 +1,28 @@
+{
+  "name": "CollabSession",
+  "type": "object",
+  "properties": {
+    "generation_id": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "active_section": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
+    "last_seen": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "generation_id",
+    "user_email"
+  ]
+}
